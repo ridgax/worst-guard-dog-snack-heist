@@ -1,9 +1,10 @@
-// World's Worst Guard Dog: The Snack Heist — wordless image entry
+// World's worst guard dog: ships one wordless comedic image.
 import { copyFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 const here = dirname(fileURLToPath(import.meta.url));
-const outputDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
-mkdirSync(outputDir, { recursive: true });
-copyFileSync(join(here, "entry.png"), join(outputDir, "entry.png"));
-console.log("entry.png written");
+const sourceImage = join(here, "entry.png");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || "/output";
+mkdirSync(outDir, { recursive: true });
+copyFileSync(sourceImage, join(outDir, "entry.png"));
+console.log("guard dog image written");
